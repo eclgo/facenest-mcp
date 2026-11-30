@@ -86,6 +86,10 @@ configs and the verification commands — is **[docs/QUICKSTART.md](docs/QUICKST
 > also reads the pointer the app writes when the service is turned on
 > (`%LOCALAPPDATA%\FaceNest\mcp_endpoint_pointer.json`), so a portable install is found without
 > `--endpoint`; a pointer holds paths only, never the token.
+> ⚠️ **On macOS and Linux, pass `--endpoint`.** Those builds write the pointer under
+> `~/AppData/Local/FaceNest`, which is not where this adapter looks
+> (`~/Library/Application Support/FaceNest`, `~/.local/share/FaceNest`), so there the pointer
+> is not picked up — the absolute path is.
 
 <details>
 <summary>No install? Not from PyPI? Three alternatives</summary>

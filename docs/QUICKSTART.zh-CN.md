@@ -117,6 +117,8 @@ args = ["-m", "facenest_mcp", "--endpoint", "C:\\path\\to\\mcp_endpoint.json"]
 > 请优先写**绝对路径**的 `--endpoint`：自动查找会先读 App 开启服务后写下的指针文件
 > （便携安装也能找到），之后才是依赖工作目录的猜测——在 GUI 客户端里不可靠。
 > 也可以用环境变量 `FACENEST_ENDPOINT`（或 App 自己用的 `FACE_DATA_DIR`）；指针里只有路径、没有令牌。
+> **macOS 与 Linux 请写 `--endpoint`**：那两个平台的 App 把指针写到 `~/AppData/Local/FaceNest`，
+> 不在适配器查找的 `~/Library/Application Support/FaceNest`（Linux `~/.local/share/FaceNest`）里。
 
 ## App 里的两个开关
 

@@ -78,6 +78,9 @@ facenest-mcp --selftest --endpoint "<第 1 步复制的路径>"
 > ⚠️ 客户端配置仍以**绝对路径**最稳。自动检测现在也会读 App 开启服务时写下的指针文件
 > (`%LOCALAPPDATA%\FaceNest\mcp_endpoint_pointer.json`) ⇒ 便携安装不写 `--endpoint` 也能找到;
 > 指针里只有路径、没有令牌。
+> ⚠️ **macOS 与 Linux 请写 `--endpoint`。** 那两个平台的 App 把指针写到 `~/AppData/Local/FaceNest`,
+> 而适配器在这边找的位置是 `~/Library/Application Support/FaceNest`（Linux `~/.local/share/FaceNest`）
+> ⇒ 指针读不到,只能用绝对路径。
 
 <details>
 <summary>不想装?不想用 PyPI?三条替代路</summary>

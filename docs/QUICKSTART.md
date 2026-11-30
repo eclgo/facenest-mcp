@@ -127,6 +127,9 @@ MCP config.
 > guesses that depend on the process working directory — unreliable in GUI clients.
 > `FACENEST_ENDPOINT` works as an environment variable (so does the app's own
 > `FACE_DATA_DIR`); a pointer holds paths only, never the token.
+> **On macOS and Linux write `--endpoint`**: those builds put the pointer under
+> `~/AppData/Local/FaceNest`, not under `~/Library/Application Support/FaceNest` /
+> `~/.local/share/FaceNest` where this adapter looks.
 
 ## The two switches in the app
 

@@ -329,7 +329,8 @@ If **Retry: NO**, calling again cannot help — tell the user which switch to fl
   **absolute** path of `mcp_endpoint.json` to `--endpoint` in the client config. Auto-detection reads the
   pointer the app writes when the service is on (`mcp_endpoint_pointer.json`, paths only, never the token),
   so a portable install is found too; its remaining guesses depend on the process working directory and
-  are unreliable under clients.
+  are unreliable under clients. **On macOS and Linux the pointer is not where this adapter looks** — pass
+  `--endpoint` there.
 - **`--selftest` exit codes**: `0` connected · `1` reached the app but rejected (token/switch) · `2` endpoint file not found · `3` unreachable (nothing listening on that port).
 - **Only one FaceNest UI at a time**: the deep-link pending file is one-shot; whichever FaceNest window/tab polls first consumes it. Keep the desktop app as the only UI while testing deep links.
 - **First semantic call is slower**: a cold model load on a slow mechanical disk measures roughly **25-30 s** (second query 0.35 s). SSD/NVMe is usually much faster; do not present 30 s as a fixed value — it depends on disk/CPU/GPU. DSH's default 60 s still leaves headroom, but tell the user it may take a while. The generated DSH config does **not** override `toolCallTimeoutMs`. After `ERR_MCP_TIMEOUT`, wait 5–10 s and retry.
