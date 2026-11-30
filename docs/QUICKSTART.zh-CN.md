@@ -53,8 +53,9 @@ facenest-mcp --call facenest_search --arg q=beach --arg mode=text
 
 `facenest_ping` 会回答 App 版本、看到多少张照片、写入是否允许——这是区分「适配器没问题」和
 「App 没开」最快的办法。`--list-tools` 和 `--agent-prompt` 从不连接 App；`--selftest` 与
-`--call` 需要 endpoint——要么显式给，要么自动查找命中（而自动查找只有当适配器从 FaceNest
-安装目录里启动时才会命中）。
+`--call` 需要 endpoint——要么显式给，要么自动查找命中：适配器先读 App 开启服务后写下的
+指针文件（Windows 上是 `%LOCALAPPDATA%\FaceNest\mcp_endpoint_pointer.json`，里面只有路径、
+没有令牌），然后才轮到老的环境变量和依赖工作目录的猜测。
 
 ## 接入客户端
 
@@ -113,9 +114,9 @@ args = ["-m", "facenest_mcp", "--endpoint", "C:\\path\\to\\mcp_endpoint.json"]
 **DSH / 其他客户端** —— 把上面任一段里的 `command` / `args` 照抄到该客户端的 MCP 配置里。
 
 > Windows 的 JSON / TOML 路径都要写成 `\\`。
-> 请优先写**绝对路径**的 `--endpoint`：自动查找依赖进程的工作目录，在 GUI 客户端里不可靠
-> ——它只有当适配器从 FaceNest 安装目录里启动时才会命中。
-> 也可以用环境变量 `FACENEST_ENDPOINT`（或 App 自己用的 `FACE_DATA_DIR`）。
+> 请优先写**绝对路径**的 `--endpoint`：自动查找会先读 App 开启服务后写下的指针文件
+> （便携安装也能找到），之后才是依赖工作目录的猜测——在 GUI 客户端里不可靠。
+> 也可以用环境变量 `FACENEST_ENDPOINT`（或 App 自己用的 `FACE_DATA_DIR`）；指针里只有路径、没有令牌。
 
 ## App 里的两个开关
 

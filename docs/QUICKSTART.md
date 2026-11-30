@@ -59,8 +59,10 @@ facenest-mcp --call facenest_search --arg q=beach --arg mode=text
 `facenest_ping` answers with the app version, how many photos it sees, and whether writes are
 allowed — that is the fastest way to tell "the adapter works" from "the app is closed".
 `--list-tools` and `--agent-prompt` never talk to the app; `--selftest` and `--call` need the
-endpoint — passed explicitly, or auto-detected, which only hits when the adapter is started
-from inside the FaceNest install folder.
+endpoint — passed explicitly, or auto-detected: the adapter first reads the pointer file the
+app writes once the MCP service is on (`%LOCALAPPDATA%\FaceNest\mcp_endpoint_pointer.json`
+on Windows, paths only, never the token), and only then falls back to the environment
+variables and to guesses that depend on the working directory.
 
 ## Connect a client
 
@@ -120,10 +122,11 @@ args = ["-m", "facenest_mcp", "--endpoint", "C:\\path\\to\\mcp_endpoint.json"]
 MCP config.
 
 > On Windows write JSON / TOML paths as `\\`.
-> Prefer an **absolute** `--endpoint`: auto-detection depends on the process working
-> directory, which is unreliable in GUI clients — it only ever hits when the adapter is
-> started inside the FaceNest install folder. `FACENEST_ENDPOINT` works as an environment
-> variable (so does the app's own `FACE_DATA_DIR`).
+> Prefer an **absolute** `--endpoint`: auto-detection reads the pointer the app writes when
+> the service is turned on, so a portable install is found too, and it then falls back to
+> guesses that depend on the process working directory — unreliable in GUI clients.
+> `FACENEST_ENDPOINT` works as an environment variable (so does the app's own
+> `FACE_DATA_DIR`); a pointer holds paths only, never the token.
 
 ## The two switches in the app
 

@@ -75,7 +75,9 @@ facenest-mcp --selftest --endpoint "<第 1 步复制的路径>"
 
 > 🔒 `mcp_endpoint.json` 里是明文令牌,等同密码;它已在 `.gitignore` 里。
 > ⚠️ 端口由 App 执行时决定,`1992` 只是文件里的示例 —— **以 `--selftest` 的输出为准**。
-> ⚠️ 客户端配置请用**绝对路径**;自动检测依赖进程工作目录,在 GUI 客户端里不可靠。
+> ⚠️ 客户端配置仍以**绝对路径**最稳。自动检测现在也会读 App 开启服务时写下的指针文件
+> (`%LOCALAPPDATA%\FaceNest\mcp_endpoint_pointer.json`) ⇒ 便携安装不写 `--endpoint` 也能找到;
+> 指针里只有路径、没有令牌。
 
 <details>
 <summary>不想装?不想用 PyPI?三条替代路</summary>

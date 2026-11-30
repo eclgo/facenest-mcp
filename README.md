@@ -82,7 +82,10 @@ configs and the verification commands — is **[docs/QUICKSTART.md](docs/QUICKST
 
 > 🔒 `mcp_endpoint.json` holds a plaintext token — treat it like a password. It is in `.gitignore`.
 > ⚠️ The port is chosen at runtime by the app; `1992` in an example file is just an example — **trust `--selftest`**.
-> ⚠️ Use an **absolute** path in client configs: auto-detection depends on the process working directory and is unreliable under GUI clients.
+> ⚠️ An **absolute** path in client configs is still the most predictable. Auto-detection now
+> also reads the pointer the app writes when the service is turned on
+> (`%LOCALAPPDATA%\FaceNest\mcp_endpoint_pointer.json`), so a portable install is found without
+> `--endpoint`; a pointer holds paths only, never the token.
 
 <details>
 <summary>No install? Not from PyPI? Three alternatives</summary>
