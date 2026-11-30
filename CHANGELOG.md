@@ -7,6 +7,29 @@ own version (`FaceNest 1.4.x`).
 
 Every entry is dated; the dates are commit dates.
 
+## [0.2.15] - 2026-11-30
+
+The adapter now follows the app's discovery pointer. A portable FaceNest keeps its endpoint
+file under `<install>/data/`, a path the adapter could not guess, so `mcp_endpoint.json` was
+routinely reported missing on a default install. Once the MCP service is turned on, the app
+writes `mcp_endpoint_pointer.json` into the per-user configuration folder
+(`%LOCALAPPDATA%\FaceNest` on Windows). It contains **paths only, never the token**; the token
+stays in the endpoint file. The adapter reads the pointer before its legacy guesses, so
+auto-detection works on a portable install without `--endpoint`.
+
+Several installed copies may each register an entry. Entries are tried newest first; one whose
+port accepts a TCP connection wins, so the adapter follows the copy that is actually running.
+If none answers, the newest parseable entry is used and the HTTP layer reports "unreachable"
+instead of a misleading "not found". Turning the service off removes only that install's entry.
+`tests/test_endpoint.py` covers the pointer, the newest-wins choice, and the no-token rule.
+
+The install pages say the same thing now — README, Quick start, Architecture and the agent guide,
+in both languages: the pointer is read first, the working-directory guesses are the fallback. The
+pointer is written where the Windows app keeps its per-user configuration
+(`%LOCALAPPDATA%\FaceNest`); the macOS and Linux builds write it under the same
+`AppData/Local` name, which is not where the adapter looks on those systems, so on those two the
+pointer is present but not read — `--endpoint` is still the reliable answer there.
+
 ## [0.2.14] - 2026-11-26
 
 The endpoint-file failure path used to end in a wall of tried paths and no next step. The
