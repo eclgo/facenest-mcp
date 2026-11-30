@@ -91,3 +91,17 @@ First public release. Development began in 2026-10 as a private project; the pub
 the install pages say. The published wheel was installed from the index on this machine and its
 `facenest-mcp` entry point ran: `--help` printed the option list, and `--selftest` reported the two
 app-off cases as designed (no endpoint file → exit 2, a refused port → exit 3).
+
+## Published on PyPI - 2026-11-30
+
+`facenest-mcp` 0.2.15 is on PyPI: <https://pypi.org/project/facenest-mcp/> — the index now carries
+0.2.13, 0.2.14 and 0.2.15. Install with `python -m pip install facenest-mcp`, or run it without
+installing with `uvx facenest-mcp`. The published wheel was installed from the index on this machine
+into a fresh virtual environment: `__version__` reported 0.2.15, the `facenest-mcp` entry point ran,
+`--selftest` answered `OK ... api=1 images=857` against a running app **without** `--endpoint` (the
+discovery pointer found it), and `--list-tools` listed all 28 tools. Both published files were
+downloaded back and their SHA-256 matched the local build byte for byte — wheel 47,970 B
+`ce24acf5c2fce116…`, sdist 73,004 B `5e1bc04f735314f8…`. The project page renders the install pages,
+so the macOS/Linux note ("pass `--endpoint`") is visible there too, and the GitHub release
+[`v0.2.15`](https://github.com/eclgo/facenest-mcp/releases/tag/v0.2.15) points at the commit the
+package was built from.
