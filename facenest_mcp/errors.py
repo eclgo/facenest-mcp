@@ -27,7 +27,7 @@ HINTS: Dict[str, Tuple[str, str, bool]] = {
         "Some image_id values (in a photos rule or cover_image_id) are not in the library.",
         "Re-run facenest_search and pass only ids it returned; do not shorten or guess ids.",
         True),
-    # r438b: copy_photos uses its own code (not the smart-album one); retrying
+    # copy_photos uses its own code (not the smart-album one); retrying
     # with real ids is the correct next step, so Retry must be YES.
     "ERR_MCP_PHOTOS_UNKNOWN": (
         "Some image_id values are not in the library.",

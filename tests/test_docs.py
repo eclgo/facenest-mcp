@@ -301,7 +301,7 @@ class ToolsDocTest(unittest.TestCase):
         ("app build script path", r"_build/"),
         ("app source path", r"App/mcp_server|mcp_gateway"),
         ("app gateway identifier", r"_SESSION_TOOL_LIMIT|_SESSION_FILE_LIMIT"),
-        ("app revision letter", r"\br\d{3,4}\b"),
+        ("app revision letter", r"\br\d{3,4}[a-z]?\b"),
     )
 
     def test_no_private_repo_references_in_shipped_files(self):
